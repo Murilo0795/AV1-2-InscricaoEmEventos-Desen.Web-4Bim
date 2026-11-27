@@ -1,0 +1,72 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f3f6fa;
+}
+
+.menu {
+  background-color: #2b2a6f;
+}
+
+.navbar-brand {
+  color: #ffc83d !important;
+  font-weight: bold;
+}
+
+.contador {
+  background-color: #e0457b;
+  color: white;
+  border-radius: 10px;
+  padding: 1px 7px;
+  font-size: 12px;
+}
+
+.topo {
+  background-color: #2b2a6f;
+  color: white;
+  padding: 80px 0;
+}
+
+.topo h1 {
+  font-size: 48px;
+  max-width: 600px;
+}
+
+.data {
+  color: #ffc83d;
+  font-weight: bold;
+}
+
+.barra-filtros {
+  background-color: white;
+  padding: 10px;
+  border-radius: 8px;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.card-evento {
+  background-color: white;
+  border-left: 6px solid #e0457b;
+  border-radius: 6px;
+  padding: 15px;
+  height: 100%;
+}
+
+.vazio {
+  text-align: center;
+  padding: 40px;
+  border: 1px dashed gray;
+}
+
+.rodape {
+  background-color: #2b2a6f;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+@media (max-width: 576px) {
+  .topo h1 {
+    font-size: 30px;
+  }
+}
