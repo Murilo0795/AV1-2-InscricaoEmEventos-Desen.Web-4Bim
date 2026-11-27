@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maré Viva - Festival de cultura e tecnologia</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark menu">
+    <div class="container">
+      <a class="navbar-brand" href="#inicio">Maré Viva</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navegacao" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navegacao">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#programacao">Programação</a></li>
+          <li class="nav-item"><a class="nav-link" href="#inscritos">Inscritos <span class="contador" id="contadorMenu">0</span></a></li>
+          <li class="nav-item ms-lg-3"><button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#modalInscricao">Fazer inscrição</button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="inicio">
+    <section class="topo">
+      <div class="container">
+        <p class="data">12 a 14 de dezembro - Parque da Lagoa</p>
+        <h1>Três dias de música, oficinas e palestras</h1>
+        <p class="texto-topo">Escolha suas atividades e garanta a sua vaga.</p>
+        <a class="btn btn-warning btn-lg" href="#programacao">Ver programação</a>
+      </div>
+    </section>
+
+    <section class="py-5" id="programacao">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end">
+          <h2>Programação</h2>
+          <p class="mb-1"><span id="totalAtividades">0</span> atividades encontradas</p>
+        </div>
+
+        <div class="barra-filtros row g-2 my-3">
+          <div class="col-12 col-md">
+            <input id="busca" class="form-control" type="search" placeholder="Buscar atividade..." aria-label="Buscar atividade">
+          </div>
+          <div class="col-12 col-sm-6 col-md-auto">
+            <select id="filtroCategoria" class="form-select" aria-label="Filtrar por categoria">
+              <option value="Todas">Todas as categorias</option>
+              <option value="Música">Música</option>
+              <option value="Oficina">Oficinas</option>
+              <option value="Palestra">Palestras</option>
+            </select>
+          </div>
+          <div class="col-12 col-sm-6 col-md-auto">
+            <button class="btn btn-outline-primary w-100" id="filtroVagas">Só com vagas</button>
+          </div>
+        </div>
+
+        <div id="feedback" class="alert" hidden></div>
+        <div class="row g-4" id="cards"></div>
+        <div class="vazio" id="vazio" hidden>
+          <h3>Nenhuma atividade encontrada.</h3>
+          <p>Tente mudar os filtros.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 bg-white" id="inscritos">
+      <div class="container">
+        <h2>Inscritos (<span id="totalInscritos">0</span>)</h2>
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <thead>
+              <tr><th>Nome</th><th>E-mail</th><th>Atividade</th><th>Ação</th></tr>
+            </thead>
+            <tbody id="lista"></tbody>
+          </table>
+        </div>
+        <p id="listaVazia">Nenhum inscrito ainda.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">Maré Viva - Projeto PIS - Colégio UNASP - 4º Bimestre</footer>
+
+  <div class="modal fade" id="modalInscricao" tabindex="-1" aria-labelledby="tituloModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-4" id="tituloModal">Fazer inscrição</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <form id="formulario" novalidate>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label" for="nome">Nome completo</label>
+              <input class="form-control" id="nome" type="text" minlength="5" pattern=".+ .+" required>
+              <div class="invalid-feedback">Digite nome e sobrenome.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="email">E-mail</label>
+              <input class="form-control" id="email" type="email" required>
+              <div class="invalid-feedback">Digite um e-mail válido.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="telefone">Telefone (com DDD)</label>
+              <input class="form-control" id="telefone" type="tel" minlength="10" required>
+              <div class="invalid-feedback">Digite o telefone com DDD.</div>
+            </div>
+            <div class="mb-1">
+              <label class="form-label" for="atividade">Atividade</label>
+              <select class="form-select" id="atividade" required></select>
+              <div class="invalid-feedback">Escolha uma atividade.</div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-success">Confirmar inscrição</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
